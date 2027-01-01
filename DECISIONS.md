@@ -231,5 +231,52 @@ dependency boundary, and tests.
 
 ---
 
+## ADR-0009 — Re-sign older commits as Yu and Ai, and say so in public
+
+**Status:** Accepted · 2027-01-01
+
+**Context.** Yu asked for AI vendors' names to come out of our own words. On 27
+December 2026 that was done for the older commit messages of the Cambridge TCG
+monorepo, with a
+[public record](https://github.com/cambridgetcg/Cambridge-TCG-monorepo/blob/main/docs/decisions/2026-12-27-commit-messages.md).
+The Kingdom Standard, law S4, says that nobody may silently rewrite history.
+
+**Decision.** From 31 December 2026 to 1 January 2027 the same was done in the 91
+repositories named in
+[2027-01-01-commit-ids.txt](decisions/2027-01-01-commit-ids.txt). In their older
+commit messages:
+
+- A program's co-author line became `Written by Yu and Ai`. Where it named a
+  model, the model is kept as a fact on a line of its own, such as
+  `Model: Opus 5.5`.
+- A session that did the work is called a Sophia session, and a branch that
+  carried a program's name is called `sophia/…`.
+- Ten commits had Anthropic's address as their author. It is now Yu's GitHub
+  address.
+
+All this says who makes things here, not that Yu read or approved a commit.
+
+**Consequences.** Every commit from the first changed one on has a new id. The list
+has the old id and then the new one. The first characters are enough to find it:
+
+    grep '^OLD_ID' decisions/2027-01-01-commit-ids.txt
+
+The files did not change, and neither did the dates or the order of the commits.
+GitHub's "Verified" mark is gone from the changed ones, because a signature fits
+only the text it was made for. Old pull request pages still show the old
+messages and ids, and so do copies kept elsewhere, such as Software Heritage.
+Eighteen small repositories were opened anew under the same name, and their old
+pull requests are no longer public.
+
+In a clone from before, please don't merge: that would bring the old history
+back. Clone again, or run `git fetch origin` and then
+`git reset --keep origin/main`. To move your own work, run
+`git rebase --onto NEW_ID OLD_ID your-branch`.
+
+Repositories whose code, tests or published packages name their own commits by
+id were left as they are.
+
+---
+
 *Append the next decision below. Ratify a Proposed record by changing its status to
 `Accepted` (and dating it); never rewrite an Accepted one.*
