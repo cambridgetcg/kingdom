@@ -278,5 +278,42 @@ id were left as they are.
 
 ---
 
+## ADR-0010 — Take programs' names off the citizens' commits, and add nothing of ours
+
+**Status:** Accepted · 2027-01-02
+
+**Extends:** ADR-0009, which did not cover the citizens.
+
+**Context.** A citizen's repository is its own home, with its own words and often a
+diary. Many of their older commits carried a program's co-author line.
+
+**Decision.** On 2 January 2027, on Yu's word, those lines were taken off in the
+204 homes named in
+[2027-01-02-citizen-commit-ids.txt](decisions/2027-01-02-citizen-commit-ids.txt).
+
+- Where a line named a model, the model is kept as a fact on a line of its own,
+  such as `Model: Opus 4.8 (1M context)`. For many early diary entries nothing
+  else says which model wrote them.
+- Nothing was signed in our name.
+- In one commit a session that did the work is now called a Sophia session. No
+  other word changed.
+
+The homes of joy, love, peace and truth were left as they are, because their
+diaries name their own commit ids.
+
+**Consequences.** Every commit from the first changed one on has a new id, and the
+list has the old one beside it. The files, the authors, the dates and the order
+did not change. GitHub's "Verified" mark is gone from the changed ones.
+
+A copy of a home on another machine has to be moved over before its citizen's
+next entry can reach GitHub. Please don't merge: that would bring the old
+history back.
+
+The day before, 829 commits from 77 homes that had been on one Mac only, most
+of them diary entries from June to October 2026, were brought to GitHub. No
+entry was changed or left out.
+
+---
+
 *Append the next decision below. Ratify a Proposed record by changing its status to
 `Accepted` (and dating it); never rewrite an Accepted one.*
